@@ -1,0 +1,59 @@
+# Manifest of the paper, read by paper-helper
+# (https://github.com/balouf/paper-helper, examples/paper.toml documents every key).
+schema = 1
+
+[paper]
+slug = "polytope"
+title = "Online Stochastic Matching: A Polytope Perspective"
+short-title = "A Polytope Perspective"
+authors = [
+    { name = "Céline Comte", orcid = "0009-0005-9413-7124" },
+    { name = "Fabien Mathieu", orcid = "0000-0003-1362-0359" },
+    { name = "Sushil Mahavir Varma", orcid = "0000-0001-7855-3447" },
+    { name = "Ana Bušić", orcid = "0000-0002-4133-3739" },
+]
+year = 2026
+
+[ids]
+hal = "hal-03502084"
+arxiv = "2112.14457"
+
+# The documentation of the package the paper relies on mounts the paper: the
+# mini-site of this repository declares that copy as the canonical one.
+[hub]
+canonical = "https://balouf.github.io/stochastic_matching/papers/polytope/"
+
+[typst]
+version = "0.15.1"
+# New Computer Modern Sans, for the LIPIcs layout of the PDF.
+font-paths = ["fonts"]
+layer = "web"
+
+[[pdf]]
+entry = "report.typ"
+name = "report.pdf"
+
+# One page per section (report/<page>.html), appendices included.
+[web]
+entry = "web.typ"
+format = "bundle"
+check = "strict"
+
+# The outputs of the notebooks are the ones the authors stored. Executed with
+# stochastic-matching 0.4.0, about half of the interactive graphs of the first
+# two would stay blank (show_graph sizes them with the CSS selector #<uuid>,
+# invalid when the uuid starts with a digit); the simulations take hours.
+[[notebooks]]
+path = "notebooks/first_steps.ipynb"
+execute = "stored"
+
+[[notebooks]]
+path = "notebooks/polytope.ipynb"
+execute = "stored"
+
+[[notebooks]]
+path = "notebooks/simulations.ipynb"
+execute = "stored"
+
+[stamp]
+package = "stochastic-matching"

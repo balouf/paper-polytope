@@ -1,0 +1,45 @@
+/* template.css: styles of what template.typ emits on the web (statements,
+   proofs, labelled items, paragraph heads, repeated figures, description lists),
+   on top of web-content.css of the layer. web.typ puts it in every page, after
+   the title. Same conventions as the layer: rules scoped with :where(.typst),
+   colors and fonts from its custom properties, which the host site sets. */
+
+/* Theorem-like statements (LaTeX theorem style "informs"): the body in italics,
+   the head upright, in small capitals with the name in bold; \emph inside the
+   body is upright. A conjecture has a slanted head followed by "(open)". */
+:where(.typst) .env > div { font-style: italic; }
+:where(.typst) .env :is(em, div.em) { font-style: normal; }
+:where(.typst) .env-head { font-style: normal; }
+:where(.typst) .env-conj .env-head em { font-style: italic; }
+
+/* Proofs: the head in bold sans-serif, gray in the PDF; the end mark at the
+   right of the last line. */
+:where(.typst) .proof { display: flow-root; margin: 1em 0; }
+:where(.typst) .proof-head { font-family: var(--font-heading); font-weight: bold; color: var(--color-text-muted); }
+:where(.typst) .proof .qed { display: inline; float: right; margin-left: 1em; color: var(--color-text-muted); }
+
+/* Labelled items of a statement: "(i)" and "a." in bold sans-serif, upright. */
+:where(.typst) .enum-num { font-family: var(--font-heading); font-weight: bold; font-style: normal; }
+
+/* \paragraph*: an unnumbered head on its own line. */
+:where(.typst) .paragraph-head { margin: 1.4em 0 0.5em; font-family: var(--font-heading); font-weight: bold; }
+
+/* Description lists (cases of a proof): the label in bold sans-serif, gray in
+   the PDF. */
+:where(.typst) dl > dt { font-family: var(--font-heading); font-weight: bold; color: var(--color-text-muted); }
+:where(.typst) dl > dd { margin-left: 1.5em; }
+
+/* Tables: every cell ruled and the text flush left, as in the PDF (HTML has no
+   strokes from Typst); the table centered in its figure. */
+:where(.typst) .fig-table table { margin-inline: auto; border-collapse: collapse; text-align: left; }
+:where(.typst) .fig-table td { padding: 0.25em 0.6em; border: 1px solid var(--color-border-strong); }
+
+/* A figure shown again: the yellow mark of the PDF before "Figure 4 (repeated)". */
+:where(.typst) .fig-repeated .caption-label::before {
+  content: "";
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.5em;
+  background: rgb(99% 78% 7%);
+}

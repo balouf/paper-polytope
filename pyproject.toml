@@ -1,0 +1,24 @@
+# The environment of the companion notebooks: uv.lock pins every version. To
+# open them: `uv run --with jupyterlab jupyter lab notebooks/`. Not a package:
+# no build system.
+[project]
+name = "paper-polytope"
+version = "0"
+description = "Environment of the companion notebooks of Online Stochastic Matching: A Polytope Perspective"
+# The notebooks were run with Python 3.12.
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # The version the paper cites (reference SM22).
+    "stochastic-matching==0.4.0",
+    "numpy",
+    "matplotlib",
+    "multiprocess",
+    "numba",
+    # The progress bars (tqdm) of the package: without it, a warning instead.
+    "ipywidgets",
+]
+
+[tool.uv]
+# stochastic-matching 0.4.0 was released on 2025-10-06, after the last run of
+# the notebooks: the lock takes the versions of the next day.
+exclude-newer = "2025-10-07T00:00:00Z"

@@ -1,0 +1,26 @@
+# Ignored: whatever a command regenerates.
+
+# Outputs of `typst compile` (report.pdf, PNG or SVG pages), at the root of this
+# folder only: assets/ holds tracked SVG files.
+/*.pdf
+/*.png
+/*.svg
+/*.html
+# `typst compile --deps`
+/*.deps.json
+/deps.json
+
+# paper-helper build and publish
+_build/
+.publish/
+
+# Scratch work, and the reports of the conversion audit (not published)
+sandbox/
+audit/report.md
+audit/prose.md
+
+# Python, Jupyter
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
