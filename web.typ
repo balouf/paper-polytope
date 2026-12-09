@@ -12,10 +12,7 @@
   keywords: keywords,
 )
 #show: content-rules
-#let heading-id(it) = if it.has("label") {
-  lower(str(it.label)).replace(regex("[^a-z0-9]+"), "-")
-} else { web-layer.heading-id(it) }
-#show: web-rules.with(heading-offset: 0, heading-id: heading-id, svg-math: (math.cancel, ref))
+#show: web-rules.with(heading-offset: 0, svg-math: (math.cancel, ref))
 #show: web-adapters
 #set heading(numbering: "1.1")
 #set bibliography(style: "plainurl.csl", title: [References])
