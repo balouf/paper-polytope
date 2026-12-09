@@ -4,10 +4,7 @@
 
 - <a href="report.pdf">PDF</a>, in the LIPIcs layout.
 - {doc}`Web edition <report/index>`: the full text, one page per section, appendices included, with links between statements, equations and references.
-- Companion notebooks, with the Python package [stochastic-matching](https://balouf.github.io/stochastic_matching/):
-  {doc}`first steps <first_steps>` (categorizing graphs, rate solutions),
-  {doc}`polytope analysis <polytope>` (kernel bases, vertices),
-  {doc}`simulations <simulations>` (the numerical results of the paper).
+- {doc}`Companion notebooks <notebooks>`: the examples and the numerical results of the paper, with the Python package [stochastic-matching](https://balouf.github.io/stochastic_matching/).
 - Sources of the paper and of the notebooks: [balouf/paper-polytope](https://github.com/balouf/paper-polytope).
 
 ## Abstract
@@ -18,7 +15,5 @@ Stochastic dynamic matching problems have recently gained attention in the stoch
 :hidden:
 
 Web edition <report/index>
-First steps <first_steps>
-Polytope analysis <polytope>
-Simulations <simulations>
+Companion notebooks <notebooks>
 :::
